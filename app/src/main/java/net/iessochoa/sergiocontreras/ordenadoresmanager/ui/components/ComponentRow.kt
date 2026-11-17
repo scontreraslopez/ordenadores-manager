@@ -1,0 +1,86 @@
+package net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import net.iessochoa.sergiocontreras.ordenadoresmanager.R
+import net.iessochoa.sergiocontreras.ordenadoresmanager.data.ComponentType
+import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcComponent
+import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
+
+/**
+ * Una fila por componente. Toda la fila es el control: al pulsarla se alterna entre OK y X.
+ */
+@Composable
+fun ComponentRow(
+    component: PcComponent,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val componentName = stringResource(component.type.labelRes)
+    val stateDesc = stringResource(
+        if (component.ok) R.string.component_desc_ok else R.string.component_desc_faulty
+    )
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .toggleable(
+                value = component.ok,
+                role = Role.Checkbox,
+                onValueChange = { onToggle() }
+            )
+            .semantics { stateDescription = stateDesc }
+            .padding(vertical = 8.dp)
+    ) {
+        Image(
+            painter = painterResource(component.type.iconRes),
+            contentDescription = null,
+            modifier = Modifier.size(40.dp)
+        )
+        Text(
+            text = componentName,
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 12.dp)
+        )
+        Text(
+            text = stringResource(
+                if (component.ok) R.string.component_state_ok else R.string.component_state_faulty
+            ),
+            style = MaterialTheme.typography.titleMedium,
+            color = if (component.ok) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.error
+            }
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ComponentRowPreview() {
+    OrdenadoresManagerTheme {
+        ComponentRow(
+            component = PcComponent(type = ComponentType.KEYBOARD, ok = false),
+            onToggle = {}
+        )
+    }
+}

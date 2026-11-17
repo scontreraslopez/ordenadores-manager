@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Ordenadores Manager</string>
+    <string name="filter_only_faulty">Solo con averías</string>
+    <string name="pc_status_ok">OK</string>
+    <string name="pc_status_faulty">Con averías</string>
+    <string name="pc_components_progress">%1$d/%2$d componentes OK</string>
+    <string name="component_tower">Torre</string>
+    <string name="component_screen">Pantalla</string>
+    <string name="component_keyboard">Teclado</string>
+    <string name="component_mouse">Ratón</string>
+    <string name="component_state_ok">OK</string>
+    <string name="component_state_faulty">X</string>
+    <string name="component_desc_ok">Correcto</string>
+    <string name="component_desc_faulty">Averiado</string>
+</resources>
