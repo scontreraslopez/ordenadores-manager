@@ -1,4 +1,4 @@
-package net.iessochoa.sergiocontreras.ordenadoresmanager.data
+package net.iessochoa.sergiocontreras.ordenadoresmanager.model
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

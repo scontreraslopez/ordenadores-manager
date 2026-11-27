@@ -27,7 +27,7 @@ fun OrdenadoresManagerApp() {
         val pcs = remember { PcRepository.getPcs() }
         var showOnlyFaulty by remember { mutableStateOf(false) }
         val visiblePcs = if (showOnlyFaulty) {
-            pcs.filter { !it.isOk }
+            pcs.filter { !it.ok }
         } else {
             pcs
         }

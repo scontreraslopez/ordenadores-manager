@@ -1,8 +1,7 @@
 # Ordenadores Manager 🖥️
 
-Aplicación para revisar los PCs de un aula de informática. Cada PC (PC1, PC2, …) tiene
-siempre cuatro componentes: **torre**, **pantalla**, **teclado** y **ratón**. Un PC solo está
-bien si todos sus componentes están bien.
+Aplicación para revisar los PCs de un aula de informática. De cada PC (PC1, PC2, …) se revisa
+**un** componente: **torre**, **pantalla**, **teclado** o **ratón**, que está OK o averiado.
 
 Es el mismo modelo que Boscauto (órdenes de trabajo de un taller), pero aplicado a un aula.
 Una excusa para practicar navegación, estado y MVVM.
@@ -11,24 +10,24 @@ Una excusa para practicar navegación, estado y MVVM.
 
 ## ¿De qué va?
 
-Cada PC se revisa componente a componente. En el detalle de un PC, cada componente se marca
-como **OK** o **X** (averiado) pulsando sobre su fila. El PC queda como correcto cuando todos sus
-componentes están en OK.
+En el detalle de un PC aparece su componente revisado, que se marca como **OK** o **X**
+(averiado) pulsando sobre su fila.
 
 ## Qué hace ahora mismo
 
-- **Lista de PCs** (`PcListScreen`): tarjetas con el nombre del PC, su estado y "x/4 componentes OK".
+- **Lista de PCs** (`PcListScreen`): tarjetas con el nombre del PC y "componente · estado" (p. ej. "Teclado · Averiado").
   Un `FilterChip` "Solo con averías" filtra la lista. El estado del filtro vive en
   `OrdenadoresManagerApp` y la pantalla solo lo recibe (*state hoisting*).
-- **Detalle del PC** (`PcDetailScreen`): cabecera con el nombre y el estado, y una fila por
-  componente. Cada `ComponentRow` es un `toggleable` con `Role.Checkbox` que muestra OK / X.
+- **Detalle del PC** (`PcDetailScreen`): cabecera con el nombre y el estado, y la fila del
+  componente. `ComponentRow` es un `toggleable` con `Role.Checkbox` que muestra OK / X.
   Todavía no está conectada a la lista ni cambia nada.
 - **Tipos de componente con `enum class`** (`ComponentType`): cada tipo guarda su `@StringRes` y su
   `@DrawableRes`. Los iconos son VectorDrawables sencillos en `res/drawable/component_*.xml`, de
   momento como placeholder.
+- **Modelo plano** (`Pc`): `id`, `name`, `componentType` y `ok`. Sin listas anidadas.
 - **Datos de ejemplo** (`PcRepository`): ocho PCs escritos a mano, con varios averiados para que el
-  filtro tenga algo que mostrar. `Pc` se niega a crearse si no tiene exactamente un componente de
-  cada tipo.
+  filtro tenga algo que mostrar. `getPc(id)` busca uno por id y, si no existe, devuelve `ERROR_PC`
+  en lugar de `null`.
 
 ## Hoja de ruta
 
@@ -37,7 +36,7 @@ componentes están en OK.
 - [x] Lista de PCs con filtro "Solo con averías"
 - [x] Pantalla de detalle del PC (sin conectar todavía)
 - [ ] **Navegación** con Navigation Compose: lista → detalle pasando el `id`
-- [ ] **MVVM**: sacar el estado a un `ViewModel` con `StateFlow` (filtro y toggle OK/X de componentes), que también sobrevive a la rotación
+- [ ] **MVVM**: sacar el estado a un `ViewModel` con `StateFlow` (filtro y toggle OK/X del componente), que también sobrevive a la rotación
 - [ ] Lo que vaya surgiendo…
 
 ## Stack
@@ -52,7 +51,8 @@ componentes están en OK.
 app/src/main/java/net/iessochoa/sergiocontreras/ordenadoresmanager/
 ├── MainActivity.kt
 ├── OrdenadoresManagerApp.kt # Raíz de la UI: tema + Scaffold
-├── data/                    # Pc, PcComponent, ComponentType, PcRepository
+├── data/                    # PcRepository
+├── model/                   # Pc, ComponentType
 └── ui/
     ├── components/          # PcCard, ComponentRow
     ├── screens/             # PcListScreen, PcDetailScreen

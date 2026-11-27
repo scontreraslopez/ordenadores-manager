@@ -20,8 +20,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.ordenadoresmanager.R
-import net.iessochoa.sergiocontreras.ordenadoresmanager.data.ComponentType
-import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcComponent
+import net.iessochoa.sergiocontreras.ordenadoresmanager.model.ComponentType
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /**
@@ -29,20 +28,21 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
  */
 @Composable
 fun ComponentRow(
-    component: PcComponent,
+    componentType: ComponentType,
+    ok: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val componentName = stringResource(component.type.labelRes)
+    val componentName = stringResource(componentType.labelRes)
     val stateDesc = stringResource(
-        if (component.ok) R.string.component_desc_ok else R.string.component_desc_faulty
+        if (ok) R.string.component_desc_ok else R.string.component_desc_faulty
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
             .toggleable(
-                value = component.ok,
+                value = ok,
                 role = Role.Checkbox,
                 onValueChange = { onToggle() }
             )
@@ -50,7 +50,7 @@ fun ComponentRow(
             .padding(vertical = 8.dp)
     ) {
         Image(
-            painter = painterResource(component.type.iconRes),
+            painter = painterResource(componentType.iconRes),
             contentDescription = null,
             modifier = Modifier.size(40.dp)
         )
@@ -62,10 +62,10 @@ fun ComponentRow(
         )
         Text(
             text = stringResource(
-                if (component.ok) R.string.component_state_ok else R.string.component_state_faulty
+                if (ok) R.string.component_state_ok else R.string.component_state_faulty
             ),
             style = MaterialTheme.typography.titleMedium,
-            color = if (component.ok) {
+            color = if (ok) {
                 MaterialTheme.colorScheme.primary
             } else {
                 MaterialTheme.colorScheme.error
@@ -79,7 +79,8 @@ fun ComponentRow(
 fun ComponentRowPreview() {
     OrdenadoresManagerTheme {
         ComponentRow(
-            component = PcComponent(type = ComponentType.KEYBOARD, ok = false),
+            componentType = ComponentType.KEYBOARD,
+            ok = false,
             onToggle = {}
         )
     }

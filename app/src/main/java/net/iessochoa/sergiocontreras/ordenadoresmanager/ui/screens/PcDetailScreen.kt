@@ -13,8 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.ordenadoresmanager.R
-import net.iessochoa.sergiocontreras.ordenadoresmanager.data.Pc
-import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcComponent
+import net.iessochoa.sergiocontreras.ordenadoresmanager.model.Pc
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components.ComponentRow
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
@@ -22,7 +21,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
 @Composable
 fun PcDetailScreen(
     pc: Pc,
-    onComponentToggle: (PcComponent) -> Unit,
+    onToggleOk: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -36,17 +35,16 @@ fun PcDetailScreen(
         )
         Text(
             text = stringResource(
-                if (pc.isOk) R.string.pc_status_ok else R.string.pc_status_faulty
+                if (pc.ok) R.string.pc_status_ok else R.string.pc_status_faulty
             ),
             style = MaterialTheme.typography.titleMedium
         )
         Spacer(modifier = Modifier.height(16.dp))
-        pc.components.forEach { component ->
-            ComponentRow(
-                component = component,
-                onToggle = { onComponentToggle(component) }
-            )
-        }
+        ComponentRow(
+            componentType = pc.componentType,
+            ok = pc.ok,
+            onToggle = onToggleOk
+        )
     }
 }
 
@@ -56,7 +54,7 @@ fun PcDetailScreenPreview() {
     OrdenadoresManagerTheme {
         PcDetailScreen(
             pc = PcRepository.getPcs().first(),
-            onComponentToggle = {}
+            onToggleOk = {}
         )
     }
 }

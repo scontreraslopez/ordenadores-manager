@@ -12,7 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.iessochoa.sergiocontreras.ordenadoresmanager.R
-import net.iessochoa.sergiocontreras.ordenadoresmanager.data.Pc
+import net.iessochoa.sergiocontreras.ordenadoresmanager.model.Pc
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
@@ -35,13 +35,11 @@ fun PcCard(
             )
             Text(
                 text = stringResource(
-                    if (pc.isOk) R.string.pc_status_ok else R.string.pc_status_faulty
+                    R.string.pc_component_status,
+                    stringResource(pc.componentType.labelRes),
+                    stringResource(if (pc.ok) R.string.component_desc_ok else R.string.component_desc_faulty)
                 ),
                 style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                text = stringResource(R.string.pc_components_progress, pc.okCount, pc.components.size),
-                style = MaterialTheme.typography.bodySmall
             )
         }
     }
