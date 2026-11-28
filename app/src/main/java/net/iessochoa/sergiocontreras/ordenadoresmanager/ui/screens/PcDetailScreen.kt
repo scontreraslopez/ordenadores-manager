@@ -18,10 +18,17 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components.ComponentRow
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
+/*
+ * TODO (A3 · Estado) Cuando `ComponentRow` sea stateless, esta pantalla tiene que pasarle el
+ *  valor y el evento.
+ *   1. Actualiza la firma
+ *   2. Llama a ComponentRow con los nuevos parámetros
+ *   3. Actualiza la preview de abajo con la firma nueva.
+ *   4. Si en algún momento necesitas seguir avanzando. Usa lambdas vacíos y arréglalos luego
+ */
 @Composable
 fun PcDetailScreen(
     pc: Pc,
-    onToggleOk: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -42,8 +49,7 @@ fun PcDetailScreen(
         Spacer(modifier = Modifier.height(16.dp))
         ComponentRow(
             componentType = pc.componentType,
-            ok = pc.ok,
-            onToggle = onToggleOk
+            initialOk = pc.ok
         )
     }
 }
@@ -53,8 +59,7 @@ fun PcDetailScreen(
 fun PcDetailScreenPreview() {
     OrdenadoresManagerTheme {
         PcDetailScreen(
-            pc = PcRepository.getPcs().first(),
-            onToggleOk = {}
+            pc = PcRepository.getPcs().first()
         )
     }
 }

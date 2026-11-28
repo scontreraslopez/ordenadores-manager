@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Ordenadores Manager</string>
+    <string name="title_pcs">PCs del aula</string>
+    <string name="title_pc_detail">Detalle del PC</string>
     <string name="filter_only_faulty">Solo con averías</string>
     <string name="pc_status_ok">OK</string>
     <string name="pc_status_faulty">Con averías</string>
@@ -12,4 +14,5 @@
     <string name="component_state_faulty">X</string>
     <string name="component_desc_ok">Correcto</string>
     <string name="component_desc_faulty">Averiado</string>
+    <string name="back">Volver</string>
 </resources>

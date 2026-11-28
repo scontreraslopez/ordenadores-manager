@@ -4,39 +4,64 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcListScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /**
- * Project: OrdenadoresManager
- * From: net.iessochoa.sergiocontreras.ordenadoresmanager
- * Created by: Contr
- * On: 17/11/2026
- * Creado en Settings -> Editor -> File and Code Templates
+ *  Ruta sugerida (no obligatoria): A1 → C1 C2 C3 C4 → B1 B2 → A2 A3 A4 → B3
  */
-
 @Composable
 fun OrdenadoresManagerApp() {
     OrdenadoresManagerTheme {
-        val pcs = remember { PcRepository.getPcs() }
-        var showOnlyFaulty by remember { mutableStateOf(false) }
-        val visiblePcs = if (showOnlyFaulty) {
-            pcs.filter { !it.ok }
-        } else {
-            pcs
-        }
 
+        /*
+         * TODO (B3 · MVVM) Conecta el ViewModel. Desde aquí, OrdenadoresManagerApp ya no guarda
+         *  estado con `remember` (solo el back stack): ni la lista, ni el filtro que subiste en A4,
+         *  ni el id del PC que guardaste en C3. Todo eso lo da el ViewModel.
+         *   Algunas pistas:
+         *   1. Recibe el ViewModel como parámetro de OrdenadoresManagerApp
+         *   2. Lee el estado uiState
+         *   3. Lista: el filtrado se queda aquí, pero ahora a partir de `uiState.pcs` y
+         *      `uiState.showOnlyFaulty`. El evento del chip va al ViewModel.
+         *   4. Al pulsar un PC: avisa al ViewModel (con el id) y después navega al detalle.
+         *   5. Detalle: el PC sale del `uiState` y `onToggleOk` va al ViewModel.
+         *   6. Borra los `remember` que ya no hacen falta.
+         *
+         *  Comprueba: con el filtro activo, rota → sigue activo. Marca el componente como OK y
+         *  vuelve → en la lista sale "Correcto". Rota estando en el detalle → sigue el mismo PC.
+         *
+         */
+
+        val pcs = remember { PcRepository.getPcs() }
+
+        /*
+         * TODO (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
+         *  Para ir a otra pantalla se añade su clave (`add`); para volver se quita la última
+         *  (`removeLastOrNull`).
+         *
+         */
+
+        /*
+         * TODO (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
+         *  - El título cambia según la pantalla que está arriba del back stack (`backStack.last()`).
+         *    Tienes los textos en strings.xml: `title_pcs` y `title_pc_detail`.
+         *    En T08, tienes un buen ejemplo con titleFor, aunque también puedes usar un when
+         *  - En `navigationIcon` usa el componente `BackButton` (ui/components), pero SOLO cuando
+         *    haya algo debajo en el back stack: el botón de arriba nunca debe sacar de la app.
+         */
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+            /*
+             * TODO (C3 · Navegación) Implementa el NavDisplay. No olvides pasarle a NavDisplay el
+             *  `Modifier.padding(innerPadding)`.
+             *
+
+             */
             PcListScreen(
-                pcs = visiblePcs,
-                showOnlyFaulty = showOnlyFaulty,
-                onShowOnlyFaultyChange = { showOnlyFaulty = it },
+                pcs = pcs,
                 onPcClick = { },
                 modifier = Modifier.padding(innerPadding)
             )
