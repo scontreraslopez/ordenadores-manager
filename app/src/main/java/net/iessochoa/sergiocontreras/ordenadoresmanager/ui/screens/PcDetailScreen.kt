@@ -19,7 +19,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components.ComponentR
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /*
- * TODO (A3 · Estado) Cuando `ComponentRow` sea stateless, esta pantalla tiene que pasarle el
+ * DONE (A3 · Estado) Cuando `ComponentRow` sea stateless, esta pantalla tiene que pasarle el
  *  valor y el evento.
  *   1. Actualiza la firma
  *   2. Llama a ComponentRow con los nuevos parámetros
