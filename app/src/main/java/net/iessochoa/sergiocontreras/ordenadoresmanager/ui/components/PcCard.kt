@@ -1,17 +1,23 @@
 package net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import net.iessochoa.sergiocontreras.ordenadoresmanager.R
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.model.Pc
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /*
- * TODO (A1 · Composición) Esta tarjeta funciona (es clicable y ya es STATELESS: recibe el PC
+ * DONE (A1 · Composición) Esta tarjeta funciona (es clicable y ya es STATELESS: recibe el PC
  *  y el evento `onClick`), pero está fatal maquetada: todo sale en una línea, pegado al borde, y
  *  enseña `TOWER` y `true` en lugar de textos para personas.
  *
@@ -43,9 +49,25 @@ fun PcCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth()
     ) {
-        Text(
-            text = "${pc.name} ${pc.componentType} ${pc.ok}"
-        )
+        val estadoRes = if(pc.ok) R.string.component_desc_ok
+            else  R.string.component_desc_faulty
+
+        val componentRes = pc.componentType.labelRes
+
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = pc.name,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = "${stringResource(componentRes)}· ${stringResource(estadoRes)}",
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+        }
+
     }
 }
 
