@@ -49,7 +49,7 @@ Este es el recorrido completo con la app acabada. Léelo de izquierda a derecha 
 | ![El teclado del PC2 marcado como OK](docs/screenshots/04-componente-reparado.png) | ![Lista filtrada sin el PC2](docs/screenshots/05-volver-con-filtro.png) | ![Lista completa con el PC2 correcto](docs/screenshots/06-lista-reparado.png) |
 | Al tocar la fila pasa de X a OK. | El filtro sigue activo y PC2 ya no sale, porque ya no está averiado. | PC2 aparece como **Correcto**: el cambio del detalle llega a la lista. |
 
-- **Lista** (`PcListScreen`): todos los PCs. El chip *Solo con averías* oculta los que están
+- **Lista** (`PcHomeScreen`): todos los PCs. El chip *Solo con averías* oculta los que están
   correctos.
 - **Detalle** (`PcDetailScreen`): el PC que has pulsado. Al tocar la fila del componente se marca
   como OK o como averiado (X), y **ese cambio se ve en la lista** al volver.
@@ -175,7 +175,7 @@ app/src/main/java/net/iessochoa/sergiocontreras/ordenadoresmanager/
     │   └── BackButton.kt               (no se toca) lo usarás en C4
     ├── screens/
     │   ├── PcDetailScreen.kt        ✏️ A3
-    │   └── PcListScreen.kt          ✏️ A4
+    │   └── PcHomeScreen.kt          ✏️ A4
     └── theme/                          (no se toca) colores, tipografía y tema
 ```
 

@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
-import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcListScreen
+import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcHomeScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /**
@@ -60,7 +60,7 @@ fun OrdenadoresManagerApp() {
              *
 
              */
-            PcListScreen(
+            PcHomeScreen(
                 pcs = pcs,
                 onPcClick = { },
                 modifier = Modifier.padding(innerPadding)

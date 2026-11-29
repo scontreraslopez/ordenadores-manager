@@ -39,7 +39,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
  *   6. Arregla OrdenadoresManagerApp ya no compila: ahora es él quien tiene que dar el valor y el evento.
  */
 @Composable
-fun PcListScreen(
+fun PcHomeScreen(
     pcs: List<Pc>,
     onPcClick: (Int) -> Unit,
     modifier: Modifier = Modifier
@@ -83,9 +83,9 @@ fun PcListScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun PcListScreenPreview() {
+fun PcHomeScreenPreview() {
     OrdenadoresManagerTheme {
-        PcListScreen(
+        PcHomeScreen(
             pcs = PcRepository.getPcs(),
             onPcClick = {}
         )
