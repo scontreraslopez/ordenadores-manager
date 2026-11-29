@@ -1,6 +1,10 @@
 package net.iessochoa.sergiocontreras.ordenadoresmanager.ui
 
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 
 /*
  * TODO (B2 · MVVM) Implementa el ViewModel de la app.
@@ -19,5 +23,23 @@ import androidx.lifecycle.ViewModel
  */
 
 class OrdenadoresManagerViewModel : ViewModel() {
+
+    /* Este bloque es auxiliar por no escribir un churro de golpe */
+    private val errorPc = PcRepository.ERROR_PC
+    private val pcList = PcRepository.getPcs()
+
+    private val initialUiState = OrdenadoresManagerUiState(
+        pcList = pcList,
+        showOnlyFaulty = false,
+        selectedPcId = errorPc.id
+    )
+    /* Fin del bloque auxiliar */
+
+    private val _uiState = MutableStateFlow(initialUiState)
+    val uiState: StateFlow<OrdenadoresManagerUiState> = _uiState.asStateFlow()
+
+
+
+
 
 }

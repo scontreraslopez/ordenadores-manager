@@ -1,7 +1,9 @@
 package net.iessochoa.sergiocontreras.ordenadoresmanager.ui
 
+import net.iessochoa.sergiocontreras.ordenadoresmanager.model.Pc
+
 /*
- * TODO (B1 · MVVM) Crea aquí el estado de la UI: `data class OrdenadoresManagerUiState(...)`.
+ * DONE (B1 · MVVM) Crea aquí el estado de la UI: `data class OrdenadoresManagerUiState(...)`.
  *
  * Pistas:
  *  - Es una "foto" de todo lo que la UI necesita para pintarse. Solo datos, nada de lógica de
@@ -15,3 +17,9 @@ package net.iessochoa.sergiocontreras.ordenadoresmanager.ui
  *  - Para el PC seleccionado basta con guardar la id, luego puedes filtrar getPc(id) para obtener el PC completo.
  *
  */
+
+data class OrdenadoresManagerUiState(
+    val pcList: List<Pc>,
+    val showOnlyFaulty: Boolean,
+    val selectedPcId: Int
+)
