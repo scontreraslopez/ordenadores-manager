@@ -1,7 +1,10 @@
 package net.iessochoa.sergiocontreras.ordenadoresmanager.navigation
 
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
 /*
- * TODO (C1 · Navegación) Define aquí las claves de navegación de Navigation 3.
+ * DONE (C1 · Navegación) Define aquí las claves de navegación de Navigation 3.
  *
  * Pistas:
  *  - Si la pantalla no necesita argumentos, basta con un `object` (o `data object`).
@@ -9,3 +12,9 @@ package net.iessochoa.sergiocontreras.ordenadoresmanager.navigation
  *  - No te olvides de los decoradores las interfaces que hay que implementar
  *
  */
+
+@Serializable
+object HomeScreen: NavKey
+
+@Serializable
+object DetailScreen: NavKey
