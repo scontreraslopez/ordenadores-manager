@@ -3,16 +3,21 @@ package net.iessochoa.sergiocontreras.ordenadoresmanager
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.navigation.DetailScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.navigation.HomeScreen
+import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components.BackButton
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcDetailScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcHomeScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
@@ -20,6 +25,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
 /**
  *  Ruta sugerida (no obligatoria): A1 → C1 C2 C3 C4 → B1 B2 → A2 A3 A4 → B3
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrdenadoresManagerApp() {
     OrdenadoresManagerTheme {
@@ -54,7 +60,7 @@ fun OrdenadoresManagerApp() {
         val backStack = rememberNavBackStack(HomeScreen)
 
         /*
-         * TODO (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
+         * DONE (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
          *  - El título cambia según la pantalla que está arriba del back stack (`backStack.last()`).
          *    Tienes los textos en strings.xml: `title_pcs` y `title_pc_detail`.
          *    En T08, tienes un buen ejemplo con titleFor, aunque también puedes usar un when
@@ -63,7 +69,16 @@ fun OrdenadoresManagerApp() {
          */
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            topBar = {/*TODO*/}
+            topBar = {
+                TopAppBar(
+                    title = { Text(stringResource(titleFor(backStack.last()))) },
+                    navigationIcon = {
+                        if (backStack.size > 1) { // Arriba nunca saca de la app
+                            BackButton(onClick = { backStack.removeLastOrNull() })
+                        }
+                    }
+                )
+            }
         ) { innerPadding ->
 
             /*
