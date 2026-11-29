@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.update
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 
 /*
- * TODO (B2 · MVVM) Implementa el ViewModel de la app.
+ * DONE (B2 · MVVM) Implementa el ViewModel de la app.
  *
  * Pistas:
  *  - Guarda el estado en un flujo mutable PRIVADO, inicializado con los PCs del
@@ -43,6 +43,32 @@ class OrdenadoresManagerViewModel : ViewModel() {
     fun onPcClick(pcId: Int) {
         _uiState.update { it.copy(selectedPcId = pcId) }
     }
+
+    fun onShowOnlyFaulty(showOnlyFaulty: Boolean) {
+        _uiState.update { it.copy(showOnlyFaulty = showOnlyFaulty) }
+    }
+
+    fun onToggle(
+        toggle: Boolean
+    ) {
+        _uiState.update { currentState ->
+
+            val updatedPcList = currentState.pcList.map {
+                if (it.id == currentState.selectedPcId) {
+                    it.copy(
+                        ok = toggle
+                    )
+                } else {
+                    it
+                }
+            }
+
+            currentState.copy(
+                pcList = updatedPcList
+            )
+        }
+    }
+
 
 
 }

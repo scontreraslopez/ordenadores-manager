@@ -27,7 +27,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.model.ComponentType
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /*
- * TODO (A2 · Estado) Este componente es STATEFUL: guarda su propio `ok` con `remember`.
+ * DONE (A2 · Estado) Este componente es STATEFUL: guarda su propio `ok` con `remember`.
  *  Por eso la fila cambia entre OK y X, pero el cambio no sale de aquí (en la lista el PC
  *  sigue igual) y se pierde al rotar.
  *
@@ -48,10 +48,10 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
 @Composable
 fun ComponentRow(
     componentType: ComponentType,
-    initialOk: Boolean,
+    ok: Boolean,
+    onToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var ok by remember { mutableStateOf(initialOk) }
 
     val componentName = stringResource(componentType.labelRes)
     val stateDesc = stringResource(
@@ -64,7 +64,7 @@ fun ComponentRow(
             .toggleable(
                 value = ok,
                 role = Role.Checkbox,
-                onValueChange = { ok = it }
+                onValueChange = onToggle
             )
             .semantics { stateDescription = stateDesc }
             .padding(vertical = 8.dp)
@@ -100,7 +100,8 @@ fun ComponentRowPreview() {
     OrdenadoresManagerTheme {
         ComponentRow(
             componentType = ComponentType.KEYBOARD,
-            initialOk = false
+            ok = false,
+            onToggle = {}
         )
     }
 }

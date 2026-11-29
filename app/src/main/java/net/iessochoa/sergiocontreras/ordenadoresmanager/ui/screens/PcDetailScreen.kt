@@ -29,6 +29,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
 @Composable
 fun PcDetailScreen(
     pc: Pc,
+    onToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -49,7 +50,8 @@ fun PcDetailScreen(
         Spacer(modifier = Modifier.height(16.dp))
         ComponentRow(
             componentType = pc.componentType,
-            initialOk = pc.ok
+            ok = pc.ok,
+            onToggle = onToggle
         )
     }
 }
@@ -59,7 +61,8 @@ fun PcDetailScreen(
 fun PcDetailScreenPreview() {
     OrdenadoresManagerTheme {
         PcDetailScreen(
-            pc = PcRepository.getPcs().first()
+            pc = PcRepository.getPcs().first(),
+            onToggle = {},
         )
     }
 }

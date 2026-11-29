@@ -37,7 +37,7 @@ fun OrdenadoresManagerApp(
     OrdenadoresManagerTheme {
 
         /*
-         * TODO (B3 · MVVM) Conecta el ViewModel. Desde aquí, OrdenadoresManagerApp ya no guarda
+         * DONE (B3 · MVVM) Conecta el ViewModel. Desde aquí, OrdenadoresManagerApp ya no guarda
          *  estado con `remember` (solo el back stack): ni la lista, ni el filtro que subiste en A4,
          *  ni el id del PC que guardaste en C3. Todo eso lo da el ViewModel.
          *   Algunas pistas:
@@ -60,6 +60,8 @@ fun OrdenadoresManagerApp(
         val selectedPcId = uiState.selectedPcId
         val showOnlyFaulty = uiState.showOnlyFaulty
         val selectedPc = pcs.find { it.id == selectedPcId } ?: errorPc
+
+        val visiblePcs = if(showOnlyFaulty) pcs.filter { !it.ok } else pcs
 
         /*
          * DONE (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
@@ -105,16 +107,19 @@ fun OrdenadoresManagerApp(
                 entryProvider = entryProvider {
                     entry<HomeScreen> {
                         PcHomeScreen(
-                            pcs = pcs,
+                            pcs = visiblePcs,
                             onPcClick = {
                                 backStack.add(DetailScreen)
                                 viewModel.onPcClick(pcId = it)
                             },
+                            showOnlyFaulty = showOnlyFaulty,
+                            onShowOnlyFaultyChange = { viewModel.onShowOnlyFaulty(it) }
                         )
                     }
                     entry<DetailScreen> {
                         PcDetailScreen(
                             pc = selectedPc,
+                            onToggle = { viewModel.onToggle(it) }
                         )
 
                     }

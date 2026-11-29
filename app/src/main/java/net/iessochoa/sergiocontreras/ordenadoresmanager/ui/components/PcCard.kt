@@ -62,7 +62,7 @@ fun PcCard(
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = "${stringResource(componentRes)}· ${stringResource(estadoRes)}",
+                text = "${stringResource(componentRes)} · ${stringResource(estadoRes)}",
                 style = MaterialTheme.typography.bodyMedium
             )
 

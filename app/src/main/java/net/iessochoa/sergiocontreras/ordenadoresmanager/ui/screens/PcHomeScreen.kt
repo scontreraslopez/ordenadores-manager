@@ -25,7 +25,7 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components.PcCard
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
 /*
- * TODO (A4 · Estado) Esta pantalla es STATEFUL: guarda el filtro con `remember` y además filtra
+ * DONE (A4 · Estado) Esta pantalla es STATEFUL: guarda el filtro con `remember` y además filtra
  *  ella misma. Por eso el filtro se pierde al rotar (y al volver del detalle).
  *
  *  Conviértela en STATELESS (state hoisting):
@@ -42,14 +42,19 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
 fun PcHomeScreen(
     pcs: List<Pc>,
     onPcClick: (Int) -> Unit,
+    showOnlyFaulty: Boolean,
+    onShowOnlyFaultyChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showOnlyFaulty by remember { mutableStateOf(false) }
+
+    // var showOnlyFaulty by remember { mutableStateOf(false) }
+    /*
     val visiblePcs = if (showOnlyFaulty) {
         pcs.filter { !it.ok }
     } else {
         pcs
     }
+    */
 
     Column(
         modifier = modifier
@@ -57,7 +62,7 @@ fun PcHomeScreen(
     ) {
         FilterChip(
             selected = showOnlyFaulty,
-            onClick = { showOnlyFaulty = !showOnlyFaulty },
+            onClick = { onShowOnlyFaultyChange(!showOnlyFaulty) },
             label = { Text(text = stringResource(R.string.filter_only_faulty)) },
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -71,7 +76,7 @@ fun PcHomeScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
 
         ) {
-            visiblePcs.forEach { pc ->
+            pcs.forEach { pc ->
                 PcCard(
                     pc = pc,
                     onClick = { onPcClick(pc.id) }
@@ -87,6 +92,8 @@ fun PcHomeScreenPreview() {
     OrdenadoresManagerTheme {
         PcHomeScreen(
             pcs = PcRepository.getPcs(),
+            showOnlyFaulty = false,
+            onShowOnlyFaultyChange = {},
             onPcClick = {}
         )
     }
