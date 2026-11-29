@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 
 /*
@@ -39,7 +40,9 @@ class OrdenadoresManagerViewModel : ViewModel() {
     val uiState: StateFlow<OrdenadoresManagerUiState> = _uiState.asStateFlow()
 
 
-
+    fun onPcClick(pcId: Int) {
+        _uiState.update { it.copy(selectedPcId = pcId) }
+    }
 
 
 }

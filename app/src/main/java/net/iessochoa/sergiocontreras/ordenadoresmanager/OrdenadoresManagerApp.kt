@@ -8,15 +8,19 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
 import net.iessochoa.sergiocontreras.ordenadoresmanager.navigation.DetailScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.navigation.HomeScreen
+import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.OrdenadoresManagerViewModel
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.components.BackButton
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcDetailScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcHomeScreen
@@ -27,7 +31,9 @@ import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresMana
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OrdenadoresManagerApp() {
+fun OrdenadoresManagerApp(
+    viewModel: OrdenadoresManagerViewModel = viewModel()
+) {
     OrdenadoresManagerTheme {
 
         /*
@@ -48,7 +54,12 @@ fun OrdenadoresManagerApp() {
          *
          */
 
-        val pcs = remember { PcRepository.getPcs() }
+        val uiState by viewModel.uiState.collectAsState()
+        val errorPc = PcRepository.ERROR_PC
+        val pcs = uiState.pcList
+        val selectedPcId = uiState.selectedPcId
+        val showOnlyFaulty = uiState.showOnlyFaulty
+        val selectedPc = pcs.find { it.id == selectedPcId } ?: errorPc
 
         /*
          * DONE (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
@@ -97,14 +108,13 @@ fun OrdenadoresManagerApp() {
                             pcs = pcs,
                             onPcClick = {
                                 backStack.add(DetailScreen)
+                                viewModel.onPcClick(pcId = it)
                             },
-                            modifier = Modifier.padding(innerPadding)
                         )
                     }
                     entry<DetailScreen> {
                         PcDetailScreen(
-                            pc = pcs.first(), /* TODO */
-                            modifier = Modifier.padding(innerPadding)
+                            pc = selectedPc,
                         )
 
                     }
