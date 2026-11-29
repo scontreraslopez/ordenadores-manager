@@ -1,12 +1,19 @@
 package net.iessochoa.sergiocontreras.ordenadoresmanager
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.ordenadoresmanager.data.PcRepository
+import net.iessochoa.sergiocontreras.ordenadoresmanager.navigation.DetailScreen
+import net.iessochoa.sergiocontreras.ordenadoresmanager.navigation.HomeScreen
+import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcDetailScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.screens.PcHomeScreen
 import net.iessochoa.sergiocontreras.ordenadoresmanager.ui.theme.OrdenadoresManagerTheme
 
@@ -38,11 +45,13 @@ fun OrdenadoresManagerApp() {
         val pcs = remember { PcRepository.getPcs() }
 
         /*
-         * TODO (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
+         * DONE (C2 · Navegación) Crea el back stack que empiece en la pantalla de la lista
          *  Para ir a otra pantalla se añade su clave (`add`); para volver se quita la última
          *  (`removeLastOrNull`).
          *
          */
+
+        val backStack = rememberNavBackStack(HomeScreen)
 
         /*
          * TODO (C4 · Navegación) Añade al Scaffold una `topBar` con una `TopAppBar`:
@@ -52,19 +61,50 @@ fun OrdenadoresManagerApp() {
          *  - En `navigationIcon` usa el componente `BackButton` (ui/components), pero SOLO cuando
          *    haya algo debajo en el back stack: el botón de arriba nunca debe sacar de la app.
          */
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {/*TODO*/}
+        ) { innerPadding ->
 
             /*
-             * TODO (C3 · Navegación) Implementa el NavDisplay. No olvides pasarle a NavDisplay el
+             * DONE (C3 · Navegación) Implementa el NavDisplay. No olvides pasarle a NavDisplay el
              *  `Modifier.padding(innerPadding)`.
              *
 
              */
-            PcHomeScreen(
-                pcs = pcs,
-                onPcClick = { },
-                modifier = Modifier.padding(innerPadding)
+            NavDisplay(
+                backStack = backStack,
+                onBack = { backStack.removeLastOrNull() },
+                modifier = Modifier.padding(innerPadding),
+                entryProvider = entryProvider {
+                    entry<HomeScreen> {
+                        PcHomeScreen(
+                            pcs = pcs,
+                            onPcClick = {
+                                backStack.add(DetailScreen)
+                            },
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                    }
+                    entry<DetailScreen> {
+                        PcDetailScreen(
+                            pc = pcs.first(), /* TODO */
+                            modifier = Modifier.padding(innerPadding)
+                        )
+
+                    }
+
+                }
             )
+
         }
     }
+}
+
+
+@StringRes
+private fun titleFor(key: Any): Int = when (key) {
+     HomeScreen -> R.string.title_pcs
+     DetailScreen -> R.string.title_pc_detail
+    else -> R.string.app_name
 }
